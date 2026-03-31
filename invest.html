@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invest | RiseVest</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8364690766072127"
+crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyClZng6f1Z--V03A7zqj5cNYYHStLZpiZU",
+  authDomain: "risevestglobal-d75fe.firebaseapp.com",
+  projectId: "risevestglobal-d75fe",
+  storageBucket: "risevestglobal-d75fe.firebasestorage.app",
+  messagingSenderId: "13755702898",
+  appId: "1:13755702898:web:fef3c7c9b66e16e21eaceb",
+  measurementId: "G-22DP2VZR3L"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Firestore
+const db = firebase.firestore();
+</script>
+
+<style>
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--accent:#00E0FF;
+--gold:#F5B800;
+--light:#F6F8FC;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+background:var(--nav);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:600;
+}
+.logo span{color:var(--gold)}
+
+.logo-icon{
+display:flex;
+align-items:flex-end;
+gap:3px;
+}
+.logo-icon div{
+width:5px;
+background:var(--primary);
+border-radius:2px;
+}
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:30px;
+text-decoration:none;
+position:relative;
+padding-bottom:6px;
+}
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:0;
+width:0%;
+height:2px;
+background:var(--primary);
+transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:120px 20px;
+background:radial-gradient(circle at top,#08122e,#050914);
+}
+.hero h1{font-size:52px;margin-bottom:10px;}
+.hero p{color:var(--muted);}
+
+/* SECTION */
+.section{
+padding:80px 10%;
+background:var(--light);
+color:#222;
+}
+
+/* FORM */
+.form-box{
+margin-top:40px;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 15px 25px rgba(0,0,0,0.05);
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.form-box input, .form-box select{
+width:100%;
+padding:14px;
+margin-top:12px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* CHECKBOX */
+.check{
+margin-top:20px;
+display:flex;
+align-items:center;
+gap:10px;
+font-size:14px;
+color:#444;
+}
+
+.check input{width:auto;margin:0;}
+
+/* BUTTON */
+.btn{
+background:linear-gradient(135deg,#2D6BFF,#00E0FF);
+padding:14px 20px;
+color:white;
+border:none;
+border-radius:6px;
+margin-top:20px;
+cursor:pointer;
+width:100%;
+}
+
+.notice{
+margin-top:20px;
+font-weight:500;
+}
+
+/* FOOTER */
+footer{
+background:#050914;
+padding:70px 10% 30px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:40px;
+margin-bottom:40px;
+}
+
+footer a{
+display:block;
+color:var(--muted);
+margin-bottom:8px;
+text-decoration:none;
+}
+footer a:hover{color:white}
+
+.footer-bottom{
+border-top:1px solid #1a2338;
+padding-top:20px;
+display:flex;
+justify-content:center;
+color:var(--muted);
+font-size:14px;
+}
+
+/* COOKIE */
+.cookie{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#070e1f;
+padding:20px;
+display:none;
+justify-content:space-between;
+align-items:center;
+z-index:999;
+}
+
+.cookie button{
+margin-left:10px;
+padding:10px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.accept{background:var(--primary);color:white;}
+.reject{background:#444;color:white;}
+
+#otherCountry{display:none;}
+
+/* MOBILE */
+@media (max-width: 768px){
+nav{flex-direction:column;align-items:flex-start;padding:20px;}
+nav div:last-child{display:flex;flex-direction:column;width:100%;}
+nav a{margin:10px 0;}
+.hero h1{font-size:26px;}
+.section{padding:50px 20px;}
+.form-box{padding:25px;}
+.footer-grid{grid-template-columns:1fr 1fr;}
+.cookie{flex-direction:column;align-items:flex-start;gap:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<div class="logo-icon"><div></div><div></div><div></div></div>
+Rise<span>Vest</span>
+</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="payout.html">Payout</a>
+<a href="faq.html">FAQ</a>
+</div>
+</nav>
+
+<section class="hero">
+<h1>Secure Your Global Allocation</h1>
+<p>Join investors worldwide positioning capital for growth</p>
+</section>
+
+<section class="section">
+
+<form class="form-box" id="investForm">
+
+<h2>Investor Details</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email Address">
+
+<select id="country" onchange="checkCountry()">
+<option value="">Select Country</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Germany</option>
+<option>France</option>
+<option>Italy</option>
+<option>Spain</option>
+<option>Netherlands</option>
+<option>Switzerland</option>
+<option>Sweden</option>
+<option>Norway</option>
+<option>Denmark</option>
+<option>Finland</option>
+<option>UAE</option>
+<option>Saudi Arabia</option>
+<option>Qatar</option>
+<option>India</option>
+<option>China</option>
+<option>Japan</option>
+<option>South Korea</option>
+<option>Brazil</option>
+<option>Mexico</option>
+<option>South Africa</option>
+<option>Kenya</option>
+<option>Ghana</option>
+<option>Egypt</option>
+<option value="other">Other</option>
+</select>
+
+<input type="text" id="otherCountry" placeholder="Enter your country">
+
+<input type="number" id="amount" placeholder="Investment Amount ($1000 minimum)">
+
+<div class="check">
+<input type="checkbox" id="terms">
+<label>I agree to the <a href="terms.html">Terms & Conditions</a></label>
+</div>
+
+<button class="btn" type="submit">Submit Allocation</button>
+
+<div id="notice" class="notice"></div>
+
+</form>
+
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h4>Platform</h4>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="faq.html">FAQ</a>
+</div>
+
+<div>
+<h4>Investors</h4>
+<a href="globalmarkets.html">Global Markets</a>
+<a href="">Capital Flow</a>
+<a href="#">Security</a>
+</div>
+
+<div>
+<h4>Resources</h4>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="support.html">Support</a>
+</div>
+
+<div>
+<h4>RiseVest</h4>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="updates.html">Updates</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 RiseVest Global. All rights reserved.
+</div>
+</footer>
+
+<div id="cookieBox" class="cookie">
+<span>This website uses cookies to improve your experience.</span>
+<div>
+<button class="accept" onclick="acceptCookies()">Accept</button>
+<button class="reject" onclick="rejectCookies()">Reject</button>
+</div>
+</div>
+
+<script>
+
+// ❌ REMOVED localhost (was causing your problem)
+
+// COOKIE
+window.addEventListener("load", () => {
+const cookie = localStorage.getItem("cookieChoice");
+if(!cookie){
+document.getElementById("cookieBox").style.display = "flex";
+}
+});
+
+function acceptCookies(){
+localStorage.setItem("cookieChoice","accepted");
+document.getElementById("cookieBox").style.display="none";
+}
+
+function rejectCookies(){
+localStorage.setItem("cookieChoice","rejected");
+document.getElementById("cookieBox").style.display="none";
+}
+
+// ✅ FIXED FORM (ONLY PART THAT WAS BROKEN)
+document.getElementById("investForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+const name = document.getElementById("name").value.trim();
+const email = document.getElementById("email").value.trim();
+const amount = Number(document.getElementById("amount").value);
+const country = document.getElementById("country").value;
+const otherCountry = document.getElementById("otherCountry").value.trim();
+const terms = document.getElementById("terms").checked;
+
+let finalCountry = country === "other" ? otherCountry : country;
+
+if(!name || !email || !amount){
+return showNotice("Fill all fields", "red");
+}
+
+if(!finalCountry){
+return showNotice("Select country", "red");
+}
+
+if(amount < 1000){
+return showNotice("Minimum is $1000", "red");
+}
+
+if(!terms){
+return showNotice("Accept Terms", "red");
+}
+
+showNotice("Creating investment...", "green");
+
+try {
+
+const docRef = await db.collection("investments").add({
+    name,
+    email,
+    amount,
+    country: finalCountry,
+    status: "PENDING",
+    createdAt: new Date()
+});
+
+localStorage.setItem("invoiceId", docRef.id);
+localStorage.setItem("amount", amount);
+
+window.location.href = "payment.html";
+
+} catch (err) {
+showNotice("Error saving data", "red");
+}
+
+});
+
+function showNotice(msg,color){
+const n = document.getElementById("notice");
+n.innerText = msg;
+n.style.color = color;
+}
+
+function checkCountry(){
+document.getElementById("otherCountry").style.display =
+document.getElementById("country").value==="other" ? "block":"none";
+}
+
+</script>
+</body>
+</html>

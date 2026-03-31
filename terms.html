@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions | RiseVest Global</title>
+
+<style>
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--accent:#00E0FF;
+--gold:#F5B800;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+--card:#0b1220;
+--border:#35441a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui, Arial;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:var(--nav);
+position:sticky;
+top:0;
+z-index:10;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:700;
+}
+
+.logo span{color:var(--gold)}
+
+.logo-icon div{
+width:5px;
+background:var(--primary);
+border-radius:2px;
+display:inline-block;
+margin-right:2px;
+}
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:25px;
+text-decoration:none;
+transition:.3s;
+}
+nav a:hover{color:white}
+
+/* CONTAINER */
+.container{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+h1{
+text-align:center;
+font-size:44px;
+color:var(--primary);
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+margin-bottom:40px;
+}
+
+h2{
+margin-top:40px;
+margin-bottom:10px;
+color:var(--gold);
+font-size:22px;
+}
+
+p{
+margin-bottom:15px;
+color:var(--text);
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:12px;
+margin:15px 0;
+border:1px solid var(--border);
+}
+
+/* LIST */
+ul{
+margin-left:20px;
+margin-bottom:15px;
+}
+
+ul li{
+margin-bottom:8px;
+color:var(--text);
+}
+
+/* SPONSORS */
+.sponsor-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.sponsor{
+background:var(--card);
+padding:15px;
+border-radius:10px;
+border:1px solid var(--border);
+transition:.3s;
+}
+
+.sponsor:hover{
+transform:translateY(-3px);
+border-color:var(--primary);
+}
+
+.sponsor a{
+color:var(--accent);
+display:block;
+margin-top:6px;
+word-break:break-word;
+font-size:14px;
+}
+
+/* FOOTER */
+footer{
+margin-top:60px;
+padding:40px 20px;
+text-align:center;
+color:var(--muted);
+border-top:1px solid var(--border);
+}
+
+/* ========================= */
+/* 📱 MOBILE FIX (ADDED ONLY) */
+/* ========================= */
+@media (max-width: 768px){
+
+nav{
+flex-direction:column;
+align-items:flex-start;
+padding:20px;
+}
+
+nav div:last-child{
+display:flex;
+flex-direction:column;
+width:100%;
+}
+
+nav a{
+margin:10px 0;
+}
+
+.container{
+padding:40px 15px;
+}
+
+h1{
+font-size:26px;
+}
+
+.subtitle{
+font-size:14px;
+margin-bottom:25px;
+}
+
+h2{
+font-size:18px;
+}
+
+p, li{
+font-size:14px;
+}
+
+.card{
+padding:15px;
+}
+
+.sponsor-grid{
+grid-template-columns:1fr;
+}
+
+footer{
+font-size:13px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<div class="logo-icon">
+<div></div><div></div><div></div>
+</div>
+Rise<span>Vest</span>
+</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="faq.html">FAQ</a>
+</div>
+</nav>
+
+<div class="container">
+
+<h1>Terms & Conditions</h1>
+<p class="subtitle">Effective Date: March 2026</p>
+
+<div class="card">
+<p>
+Welcome to <b>RiseVest Global</b>. These Terms & Conditions govern your access to and use of the platform,
+including investment tracking, deposits, withdrawals, and dashboard services.
+By using this platform, you agree to comply with all terms stated below.
+</p>
+</div>
+
+<h2>1. Platform Description</h2>
+<p>
+RiseVest Global is a digital financial tracking system designed to allow users to participate in blockchain-based
+asset management activities, monitor balances, and view transaction history through a secure dashboard interface.
+</p>
+
+<h2>2. Eligibility</h2>
+<p>
+Users must be at least 18 years old or the legal age in their jurisdiction to use this platform.
+By registering, you confirm that all information provided is accurate and truthful.
+</p>
+
+<h2>3. Account Registration</h2>
+<p>
+To access services, users must register through the <a href="invest.html">Invest page</a>.
+Each user receives a unique Investor ID used for tracking transactions and account activity.
+</p>
+
+<h2>4. Deposits & Payments</h2>
+<div class="card">
+All deposits are accepted in cryptocurrency only. Supported assets include Bitcoin (BTC), Ethereum (ETH), USDT,
+TRON, USDC, BNB, Solana, WBTC, SHIB, and CTC.
+</div>
+
+<p>
+All payments must be confirmed on the blockchain network before being credited to user accounts.
+Processing time may vary depending on network congestion.
+</p>
+
+<h2>5. Why Cryptocurrency is Used</h2>
+<p>
+Cryptocurrency enables global, borderless, and fast financial transactions without reliance on traditional banking systems.
+It ensures transparency through blockchain verification and reduces transaction delays.
+</p>
+
+<h2>6. Account Activation</h2>
+<p>
+After successful payment confirmation, accounts are automatically activated and users gain access to their dashboard,
+where they can view balances and transaction records.
+</p>
+
+<h2>7. Dashboard Usage</h2>
+<p>
+The dashboard is the central hub for account monitoring. Users are responsible for reviewing their transactions,
+balances, and notifications regularly.
+</p>
+
+<h2>8. Withdrawals</h2>
+<p>
+Withdrawal requests are subject to system validation and verification processes.
+Processing times may vary depending on blockchain conditions and internal review procedures.
+</p>
+
+<h2>9. Risk Disclosure</h2>
+<p>
+All digital asset activities involve risk. Cryptocurrency prices are volatile and may increase or decrease in value.
+Users acknowledge that no guaranteed profit or return is promised.
+</p>
+
+<h2>10. User Responsibilities</h2>
+<ul>
+<li>Maintain secure access to your account</li>
+<li>Provide accurate registration details</li>
+<li>Ensure correct wallet addresses for transactions</li>
+<li>Follow all platform rules and updates</li>
+</ul>
+
+<h2>11. Compliance & Security</h2>
+<p>
+The platform may implement verification procedures to prevent fraud, money laundering, and unauthorized activity.
+Users agree to cooperate with all verification requests if required.
+</p>
+
+<h2>12. Sponsors & Blockchain Ecosystem</h2>
+<p>
+RiseVest Global integrates with major blockchain infrastructures that power global digital asset transactions:
+</p>
+
+<div class="sponsor-grid">
+
+<div class="sponsor">
+Bitcoin (BTC)
+<a href="https://bitcoin.org" target="_blank">https://bitcoin.org</a>
+</div>
+
+<div class="sponsor">
+Ethereum (ETH)
+<a href="https://ethereum.org" target="_blank">https://ethereum.org</a>
+</div>
+
+<div class="sponsor">
+Tether (USDT)
+<a href="https://tether.to" target="_blank">https://tether.to</a>
+</div>
+
+<div class="sponsor">
+TRON (TRX)
+<a href="https://tron.network" target="_blank">https://tron.network</a>
+</div>
+
+<div class="sponsor">
+USD Coin (USDC)
+<a href="https://www.centre.io" target="_blank">https://www.centre.io</a>
+</div>
+
+<div class="sponsor">
+Binance Coin (BNB)
+<a href="https://www.binance.com" target="_blank">https://www.binance.com</a>
+</div>
+
+<div class="sponsor">
+Solana (SOL)
+<a href="https://solana.com" target="_blank">https://solana.com</a>
+</div>
+
+</div>
+
+<h2>13. Limitation of Liability</h2>
+<p>
+RiseVest Global is not liable for losses caused by market volatility, user errors, incorrect wallet addresses,
+or blockchain network delays.
+</p>
+
+<h2>14. Amendments</h2>
+<p>
+These Terms may be updated at any time without prior notice. Continued use of the platform means acceptance of changes.
+</p>
+
+<h2>15. Termination</h2>
+<p>
+We reserve the right to suspend or terminate accounts found in violation of these Terms or engaging in suspicious activity.
+</p>
+
+<h2>16. Final Agreement</h2>
+<p>
+By using RiseVest Global, you confirm that you understand and agree to these Terms & Conditions and all associated risks.
+</p>
+
+<footer>
+© 2026 RiseVest Global. All Rights Reserved.
+</footer>
+
+</div>
+
+</body>
+</html>

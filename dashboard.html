@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | RiseVest</title>
+
+<style>
+:root{
+--bg:#0b0f14;
+--card:#111823;
+--muted:#8aa0b6;
+--text:#e9f1ff;
+--accent:#2D6BFF;
+--border:#1f2a3a;
+--success:#00d38a;
+--warning:#ffb020;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+
+body{
+background:var(--bg);
+color:var(--text);
+padding:30px 15px;
+display:flex;
+justify-content:center;
+}
+
+.container{
+width:100%;
+max-width:1100px;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:20px;
+font-weight:600;
+}
+
+.logo span{color:#F5B800;}
+
+.logo-icon{
+display:flex;
+align-items:flex-end;
+gap:3px;
+}
+
+.logo-icon div{
+width:5px;
+background:#2D6BFF;
+border-radius:2px;
+}
+
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+.nav{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.nav a{
+text-decoration:none;
+color:var(--muted);
+font-size:14px;
+}
+
+.nav a:hover{color:white}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:20px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:20px;
+}
+
+.label{
+font-size:12px;
+color:var(--muted);
+margin-bottom:6px;
+}
+
+.value{
+font-size:20px;
+font-weight:600;
+}
+
+/* LIVE FEED */
+.feed{
+height:300px;
+overflow:hidden;
+position:relative;
+}
+
+.feed-item{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid var(--border);
+font-size:14px;
+opacity:0.9;
+}
+
+/* TABLE */
+.table{
+width:100%;
+border-collapse:collapse;
+}
+
+.table th, .table td{
+padding:12px;
+border-bottom:1px solid var(--border);
+font-size:14px;
+}
+
+.status{
+padding:5px 10px;
+border-radius:12px;
+font-size:12px;
+}
+
+.pending{background:#1a2338;color:var(--warning);}
+.success{background:#0f2e26;color:var(--success);}
+
+.btn{
+margin-top:15px;
+padding:12px;
+background:var(--accent);
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+width:100%;
+}
+
+.footer-bottom{
+border-top:1px solid #1a2338;
+padding-top:20px;
+display:flex;
+justify-content:center;
+color:var(--muted);
+font-size:14px;
+}
+
+/* ========================= */
+/* 📱 MOBILE FIX */
+/* ========================= */
+@media (max-width: 768px){
+
+body{
+padding:15px 10px;
+}
+
+.header{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.card{
+padding:15px;
+}
+
+.value{
+font-size:18px;
+}
+
+/* TABLE SCROLL FIX */
+.table{
+display:block;
+overflow-x:auto;
+white-space:nowrap;
+}
+
+/* NAV STACK */
+.nav{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.feed{
+height:250px;
+}
+
+.feed-item{
+font-size:13px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+<div class="logo">
+<div class="logo-icon"><div></div><div></div><div></div></div>
+Rise<span>Vest</span>
+</div>
+
+<div class="nav">
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="payment.html">Payment</a>
+<a href="payout.html">Payout</a>
+<a href="faq.html">FAQ</a>
+</div>
+</div>
+
+<!-- SUMMARY -->
+<div class="grid">
+
+<div class="card">
+<div class="label">Portfolio Value</div>
+<div class="value">$<span id="total">0</span></div>
+</div>
+
+<div class="card">
+<div class="label">Active Invoice</div>
+<div class="value" id="invoice">---</div>
+</div>
+
+<div class="card">
+<div class="label">Status</div>
+<div class="value" id="status">---</div>
+</div>
+
+</div>
+
+<!-- LIVE FEED -->
+<div class="card">
+<div class="label">Live Investment Activity</div>
+<div class="feed" id="feed"></div>
+</div>
+
+<!-- TRANSACTION -->
+<div class="card">
+
+<div class="label">Your Transaction</div>
+
+<table class="table">
+<thead>
+<tr>
+<th>Invoice</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<button class="btn" onclick="goInvest()">New Investment</button>
+</div>
+
+<div class="footer-bottom">
+© 2026 RiseVest Global. All rights reserved.
+</div>
+
+</div>
+
+<script>
+
+const invoiceId = localStorage.getItem("invoiceId");
+
+async function load(){
+if(!invoiceId) return;
+
+const res = await fetch("http://localhost:5000/invoice/" + invoiceId);
+const data = await res.json();
+
+if(data.success){
+const u = data.user;
+
+document.getElementById("total").innerText = u.amount;
+document.getElementById("invoice").innerText = invoiceId;
+document.getElementById("status").innerText =
+u.status === "CONFIRMED" ? "Confirmed" : "Pending";
+
+document.getElementById("tableBody").innerHTML = `
+<tr>
+<td>${invoiceId}</td>
+<td>$${u.amount}</td>
+<td>
+<span class="status ${u.status==="CONFIRMED"?"success":"pending"}">
+${u.status}
+</span>
+</td>
+</tr>
+`;
+}
+}
+
+/* LIVE FEED */
+const names = ["James W.","Michael B.","Robert J.","John D.","David M.","William S.","Richard T.","Joseph H.","Thomas K.","Charles R."];
+
+const countries = ["United States","Canada","United Kingdom","Germany","France","India","China","South Africa"];
+
+const amounts = [12000,15000,22000,18500,30000,27000,41000,52000];
+
+function generateFeed(){
+const feed = document.getElementById("feed");
+
+setInterval(()=>{
+const item = document.createElement("div");
+item.className = "feed-item";
+
+const name = names[Math.floor(Math.random()*names.length)];
+const country = countries[Math.floor(Math.random()*countries.length)];
+const amount = amounts[Math.floor(Math.random()*amounts.length)];
+
+item.innerHTML = `
+<span>${name} (${country})</span>
+<span>$${amount.toLocaleString()}</span>
+`;
+
+feed.prepend(item);
+
+if(feed.children.length > 10){
+feed.removeChild(feed.lastChild);
+}
+
+},2000);
+}
+
+function goInvest(){
+window.location.href = "invest.html";
+}
+
+load();
+generateFeed();
+
+</script>
+
+</body>
+</html>

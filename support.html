@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support | RiseVest Global</title>
+
+<style>
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--gold:#F5B800;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+--card:#0b1220;
+--border:#1a2a44;
+--green:#3ef29b;
+--red:#ff4d4d;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui, Arial;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+background:var(--nav);
+position:sticky;
+top:0;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:700;
+}
+
+.logo span{color:var(--gold)}
+
+.logo-icon div{
+width:5px;
+background:var(--primary);
+border-radius:2px;
+display:inline-block;
+margin-right:2px;
+}
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:25px;
+text-decoration:none;
+}
+nav a:hover{color:white}
+
+/* CONTAINER */
+.container{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+}
+
+h1{
+text-align:center;
+font-size:42px;
+color:var(--primary);
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+margin-bottom:25px;
+}
+
+/* BOX */
+.support-box{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:22px;
+margin-top:20px;
+box-shadow:0 0 25px rgba(45,107,255,0.08);
+}
+
+.step{
+margin-bottom:15px;
+}
+
+label{
+display:block;
+margin-bottom:6px;
+color:var(--gold);
+font-weight:600;
+}
+
+input, select, textarea{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid var(--border);
+background:#08122e;
+color:white;
+outline:none;
+margin-bottom:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:linear-gradient(90deg,#2D6BFF,#3ef29b);
+color:white;
+font-weight:700;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+.ticket-box{
+margin-top:15px;
+padding:14px;
+background:#0b1a33;
+border-radius:8px;
+border:1px solid var(--border);
+display:none;
+color:var(--muted);
+animation:fade 0.4s ease-in;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* LIVE LOG */
+.live-log{
+margin-top:18px;
+padding:12px;
+border-radius:8px;
+border:1px solid var(--border);
+background:#071022;
+font-size:13px;
+color:var(--muted);
+max-height:120px;
+overflow:auto;
+}
+
+.status{
+color:var(--green);
+font-weight:600;
+}
+
+.loading{
+color:var(--primary);
+}
+
+/* ========================= */
+/* 📱 MOBILE FIX (ADDED ONLY) */
+/* ========================= */
+@media (max-width: 768px){
+
+nav{
+flex-direction:column;
+align-items:flex-start;
+padding:20px;
+}
+
+nav div:last-child{
+display:flex;
+flex-direction:column;
+width:100%;
+}
+
+nav a{
+margin:10px 0;
+}
+
+.container{
+padding:40px 15px;
+}
+
+h1{
+font-size:26px;
+}
+
+.subtitle{
+font-size:14px;
+}
+
+.support-box{
+padding:16px;
+}
+
+input, select, textarea{
+font-size:14px;
+}
+
+.live-log{
+font-size:12px;
+max-height:150px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<div class="logo-icon">
+<div></div><div></div><div></div>
+</div>
+Rise<span>Vest</span>
+</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="payout.html">Payout</a>
+<a href="faq.html">FAQ</a>
+</div>
+</nav>
+
+<div class="container">
+
+<h1>Support Center</h1>
+<p class="subtitle">Submit a verified support request using your Investor ID.</p>
+
+<div class="support-box">
+
+<div class="step">
+<label>Investor ID</label>
+<input id="investorId" type="text" placeholder="e.g RV_INV_102938">
+</div>
+
+<div class="step">
+<label>Full Name</label>
+<input id="name" type="text">
+</div>
+
+<div class="step">
+<label>Email</label>
+<input id="email" type="email">
+</div>
+
+<div class="step">
+<label>Issue Type</label>
+<select id="type">
+<option>Deposit Issue</option>
+<option>Withdrawal Issue</option>
+<option>Account Access</option>
+<option>Verification Problem</option>
+<option>Balance Issue</option>
+<option>General Support</option>
+</select>
+</div>
+
+<div class="step">
+<label>Describe Issue</label>
+<textarea id="message" rows="5"></textarea>
+</div>
+
+<button onclick="submitSupport()">Submit Request</button>
+
+<div class="ticket-box" id="ticketBox"></div>
+
+<div class="live-log" id="logBox">
+<span class="status">System Ready</span><br>
+Waiting for support requests...
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function addLog(msg,type="info"){
+let box=document.getElementById("logBox");
+box.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
+box.scrollTop = box.scrollHeight;
+}
+
+function ticketID(){
+return "RV-" + Math.floor(100000 + Math.random()*900000);
+}
+
+function submitSupport(){
+
+let investorId = document.getElementById("investorId").value;
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let type = document.getElementById("type").value;
+let message = document.getElementById("message").value;
+
+if(!investorId || !name || !email || !message){
+alert("Please complete all required fields");
+return;
+}
+
+let id = ticketID();
+
+addLog("New support request received: " + id, "loading");
+
+let box = document.getElementById("ticketBox");
+box.style.display="block";
+box.innerHTML = `
+<strong>Request Submitted</strong><br><br>
+Investor ID: <b>${investorId}</b><br>
+Ticket ID: <b>${id}</b><br>
+Status: <span style="color:var(--primary)">Pending Review</span><br>
+Stage: Verification Queue<br>
+Response: 24–48 hours<br><br>
+Keep your Ticket ID safe.
+`;
+
+addLog("Ticket " + id + " queued for review", "loading");
+addLog("System assigned to support agent pool", "loading");
+
+document.getElementById("investorId").value="";
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("message").value="";
+
+setTimeout(()=>{
+addLog("Ticket " + id + " is now under review", "info");
+},3000);
+
+setTimeout(()=>{
+addLog("Status updated: Processing investigation", "info");
+},6000);
+
+}
+
+</script>
+
+</body>
+</html>

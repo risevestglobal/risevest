@@ -1,0 +1,56 @@
+{
+  "users": [],
+  "platform": {
+    "treasury": 4.5678909876543455e+26,
+    "invested": 0,
+    "profit": 0
+  },
+  "transactions": [
+    {
+      "type": "admin_deposit",
+      "amount": "3456789098765432",
+      "note": "aFsagshdtjkk.kkjrs",
+      "date": "2026-03-27T13:13:26.697Z"
+    },
+    {
+      "type": "admin_deposit",
+      "amount": "456789098765434567654345678",
+      "note": "",
+      "date": "2026-03-27T13:13:41.107Z"
+    },
+    {
+      "type": "admin_withdraw_request",
+      "amount": null,
+      "walletAddress": "aSDFGHJKL;",
+      "status": "pending",
+      "date": "2026-03-27T13:13:58.651Z"
+    },
+    {
+      "type": "admin_deposit",
+      "amount": "456789098765434567654345678",
+      "note": "",
+      "date": "2026-03-27T13:39:14.710Z"
+    },
+    {
+      "type": "profit",
+      "percent": 5666,
+      "gain": 0,
+      "date": "2026-03-27T13:39:46.686Z"
+    },
+    {
+      "type": "profit",
+      "percent": 10,
+      "gain": 0,
+      "date": "2026-03-27T13:39:57.077Z"
+    }
+  ],
+  "withdrawals": [
+    {
+      "id": "fa3310f3-8cab-4f13-a52b-83db45c9d971",
+      "amount": null,
+      "walletAddress": "aSDFGHJKL;",
+      "status": "pending",
+      "date": "2026-03-27T13:13:58.651Z"
+    }
+  ]
+}

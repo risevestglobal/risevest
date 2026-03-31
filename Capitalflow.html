@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiseVest Global | Capital Flow Engine</title>
+
+<style>
+:root{
+--bg:#050914;
+--card:#0b1220;
+--line:#1b2740;
+--text:#e9eefc;
+--muted:#9aa4ba;
+--green:#3ef29b;
+--red:#ff4d4d;
+--blue:#1cc7ff;
+--gold:#f5b800;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui;
+}
+
+body{
+background:radial-gradient(circle at top,#101b33,#050914 60%);
+color:var(--text);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#070e1f;
+border-bottom:1px solid var(--line);
+flex-wrap:wrap;
+gap:10px;
+}
+
+/* LOGO */
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:20px;
+font-weight:700;
+flex-wrap:wrap;
+}
+
+.logo span{color:var(--gold);}
+
+.logo-icon{
+display:flex;
+align-items:flex-end;
+gap:3px;
+}
+
+.logo-icon div{
+width:5px;
+background:var(--blue);
+border-radius:2px;
+}
+
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+nav a:hover{color:#fff;}
+
+/* HEADER */
+.header{
+max-width:1100px;
+margin:20px auto;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:14px;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.status{
+color:var(--green);
+font-size:14px;
+}
+
+/* GRID */
+.container{
+max-width:1100px;
+margin:20px auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+padding:0 20px;
+}
+
+.card{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:14px;
+padding:18px;
+overflow-x:auto;
+}
+
+/* BIG NUMBER */
+.big{
+font-size:42px;
+font-weight:700;
+color:var(--green);
+}
+
+/* FLOW */
+.flow{
+display:flex;
+justify-content:space-between;
+padding:10px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+font-size:12px;
+gap:10px;
+}
+
+/* SMALL TEXT */
+.small{
+font-size:12px;
+color:var(--muted);
+}
+
+.in{color:var(--green);}
+.out{color:var(--red);}
+
+.badge{
+font-size:11px;
+padding:3px 7px;
+border-radius:6px;
+background:rgba(28,199,255,0.1);
+color:var(--blue);
+}
+
+/* ===================== */
+/* 📱 MOBILE RESPONSIVE */
+/* ===================== */
+@media (max-width:900px){
+
+nav{
+padding:15px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+nav a{
+margin-left:0;
+margin-right:10px;
+font-size:13px;
+}
+
+.header{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.container{
+grid-template-columns:1fr;
+padding:0 12px;
+}
+
+.big{
+font-size:32px;
+}
+
+.flow{
+flex-direction:column;
+align-items:flex-start;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+<div class="logo">
+<div class="logo-icon">
+<div></div>
+<div></div>
+<div></div>
+</div>
+
+Rise<span>Vest</span> Flow Engine
+</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="invest.html">Invest</a>
+<a href="payout.html">Payout</a>
+<a href="global-market.html">Markets</a>
+</div>
+
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+<div>
+<h2>Capital Flow Engine</h2>
+<div class="small">Global liquidity movement across crypto, forex & commodities</div>
+</div>
+
+<div class="status" id="status">FLOW ACTIVE</div>
+</div>
+
+<!-- BODY -->
+<div class="container">
+
+<div class="card">
+<h3>Total Capital Movement</h3>
+<div class="big" id="total">$0</div>
+<div class="small">Live aggregated platform liquidity</div>
+</div>
+
+<div class="card">
+<h3>Flow Direction Index</h3>
+<div id="direction"></div>
+</div>
+
+<div class="card" style="grid-column:span 2;">
+<h3>Live Capital Streams</h3>
+<div id="streams"></div>
+</div>
+
+</div>
+
+<script>
+
+let total = 4820000000;
+
+const markets=[
+"BTC/USD","ETH/USD","BNB/USD","SOL/USD","XRP/USD",
+"GOLD","SILVER","OIL (WTI)","NASDAQ","EUR/USD","USD/JPY"
+];
+
+function money(){
+return Math.floor(Math.random()*9000000+50000);
+}
+
+function updateTotal(){
+total += Math.floor(Math.random()*1200000);
+
+document.getElementById("total").innerText =
+"$" + total.toLocaleString();
+}
+
+function renderDirection(){
+
+let html="";
+
+for(let i=0;i<5;i++){
+
+let asset = markets[Math.floor(Math.random()*markets.length)];
+let flow = Math.random()>0.5;
+
+html+=`
+<div class="flow">
+<div>${asset}</div>
+<div class="${flow?'in':'out'}">
+${flow?'INFLOW':'OUTFLOW'}
+</div>
+</div>
+`;
+}
+
+document.getElementById("direction").innerHTML=html;
+}
+
+function stream(){
+
+let asset = markets[Math.floor(Math.random()*markets.length)];
+let amount = money();
+let inFlow = Math.random()>0.4;
+
+let html=`
+<div class="flow">
+<div>
+${asset}<br>
+<span class="small">$${amount.toLocaleString()}</span>
+</div>
+
+<div class="${inFlow?'in':'out'}">
+${inFlow?'+INFLOW':'-OUTFLOW'}
+</div>
+</div>
+`;
+
+document.getElementById("streams").insertAdjacentHTML("afterbegin",html);
+
+let box=document.getElementById("streams");
+if(box.children.length>18){
+box.removeChild(box.lastChild);
+}
+
+updateTotal();
+}
+
+renderDirection();
+stream();
+
+setInterval(renderDirection,3000);
+setInterval(stream,1200);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Treasury Control</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #111827;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      border-bottom: 2px solid #1f2937;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      padding: 15px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      background: #38bdf8;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .output {
+      background: #0b1220;
+      padding: 10px;
+      border-radius: 8px;
+      height: 300px;
+      overflow: auto;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>ADMIN TREASURY CONTROL PANEL</header>
+
+<div class="container">
+
+  <!-- PLATFORM STATUS -->
+  <div class="card">
+    <h3>Platform Status</h3>
+    <button onclick="loadAdmin()">Refresh Data</button>
+    <div class="output" id="status"></div>
+  </div>
+
+  <!-- WITHDRAW TREASURY -->
+  <div class="card">
+    <h3>Withdraw Platform Funds</h3>
+    <input id="wAmount" placeholder="Amount">
+    <input id="wallet" placeholder="Wallet Address (Binance / MetaMask)">
+    <button onclick="withdrawTreasury()">Withdraw</button>
+  </div>
+
+  <!-- DEPOSIT BACK -->
+  <div class="card">
+    <h3>Deposit Back to Treasury</h3>
+    <input id="dAmount" placeholder="Amount">
+    <input id="note" placeholder="Note (optional)">
+    <button onclick="depositTreasury()">Deposit</button>
+  </div>
+
+  <!-- SIMULATE PROFIT -->
+  <div class="card">
+    <h3>Simulate Profit Growth</h3>
+    <input id="percent" placeholder="Profit % (e.g 10)">
+    <button onclick="simulateProfit()">Run Simulation</button>
+  </div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000";
+
+/* =========================
+   LOAD ADMIN DATA
+========================= */
+async function loadAdmin() {
+  const res = await fetch(API + "/admin");
+  const data = await res.json();
+
+  document.getElementById("status").innerText =
+`TREASURY: $${data.platform.treasury}
+INVESTED: $${data.platform.invested}
+PROFIT: $${data.platform.profit}
+
+USERS: ${Object.keys(data.users).length}
+TRANSACTIONS: ${data.transactions.length}
+
+--- USERS ---
+${JSON.stringify(data.users, null, 2)}
+
+--- TRANSACTIONS ---
+${JSON.stringify(data.transactions.slice(-10), null, 2)}
+`;
+}
+
+/* =========================
+   WITHDRAW TREASURY
+========================= */
+async function withdrawTreasury() {
+  const amount = document.getElementById("wAmount").value;
+  const walletAddress = document.getElementById("wallet").value;
+
+  const res = await fetch(API + "/admin/withdraw-treasury", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amount, walletAddress })
+  });
+
+  const data = await res.json();
+  alert(data.message || "Done");
+  loadAdmin();
+}
+
+/* =========================
+   DEPOSIT BACK TREASURY
+========================= */
+async function depositTreasury() {
+  const amount = document.getElementById("dAmount").value;
+  const note = document.getElementById("note").value;
+
+  const res = await fetch(API + "/admin/deposit-treasury", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amount, note })
+  });
+
+  const data = await res.json();
+  alert(data.message || "Done");
+  loadAdmin();
+}
+
+/* =========================
+   SIMULATE PROFIT
+========================= */
+async function simulateProfit() {
+  const percentage = document.getElementById("percent").value;
+
+  const res = await fetch(API + "/admin/simulate-profit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ percentage })
+  });
+
+  const data = await res.json();
+  alert("Profit added: $" + data.gain);
+  loadAdmin();
+}
+
+/* INIT */
+loadAdmin();
+</script>
+
+</body>
+</html>

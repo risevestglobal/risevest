@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | RiseVest Global</title>
+
+<style>
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--gold:#F5B800;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+--card:#0b1220;
+--border:#1a2a44;
+--green:#3ef29b;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui, Arial;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+background:var(--nav);
+position:sticky;
+top:0;
+border-bottom:1px solid var(--border);
+flex-wrap:wrap;
+gap:10px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:700;
+flex-wrap:wrap;
+}
+
+.logo span{color:var(--gold)}
+
+.logo-icon div{
+width:5px;
+background:var(--primary);
+border-radius:2px;
+display:inline-block;
+margin-right:2px;
+}
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+nav a:hover{color:white}
+
+/* CONTAINER */
+.container{
+max-width:1000px;
+margin:auto;
+padding:60px 20px;
+}
+
+h1{
+text-align:center;
+font-size:44px;
+color:var(--primary);
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+margin-bottom:30px;
+}
+
+/* CARD */
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:25px;
+margin-top:20px;
+box-shadow:0 0 25px rgba(45,107,255,0.08);
+}
+
+/* TEXT */
+h2{
+color:var(--gold);
+margin-top:20px;
+margin-bottom:10px;
+font-size:20px;
+}
+
+p{
+color:var(--muted);
+line-height:1.7;
+margin-bottom:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-top:15px;
+}
+
+.box{
+background:#071022;
+padding:15px;
+border:1px solid var(--border);
+border-radius:10px;
+}
+
+.box h3{
+color:var(--green);
+margin-bottom:8px;
+}
+
+.box p{
+font-size:14px;
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+margin-top:20px;
+gap:10px;
+}
+
+.stat{
+flex:1;
+min-width:150px;
+background:#071022;
+padding:15px;
+border-radius:10px;
+border:1px solid var(--border);
+text-align:center;
+}
+
+.stat h3{
+color:var(--primary);
+font-size:22px;
+}
+
+.stat span{
+color:var(--muted);
+font-size:13px;
+}
+
+.footer-note{
+margin-top:25px;
+padding:12px;
+border-left:4px solid var(--primary);
+background:#071022;
+color:var(--muted);
+font-size:14px;
+}
+
+/* ===================== */
+/* 📱 MOBILE RESPONSIVE */
+/* ===================== */
+@media (max-width:900px){
+
+nav{
+padding:15px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+nav a{
+margin-left:0;
+margin-right:10px;
+font-size:13px;
+}
+
+.container{
+padding:25px 15px;
+}
+
+h1{
+font-size:30px;
+}
+
+.stats{
+flex-direction:column;
+}
+
+.stat{
+min-width:100%;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<div class="logo-icon">
+<div></div><div></div><div></div>
+</div>
+Rise<span>Vest</span>
+</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="support.html">Support</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+
+<div class="container">
+
+<h1>About RiseVest Global</h1>
+<p class="subtitle">Building the future of global digital investment systems</p>
+
+<div class="card">
+
+<h2>Who We Are</h2>
+<p>
+RiseVest Global is a digital investment platform designed to connect users with global market opportunities.
+We focus on structured financial systems, portfolio tracking, and real-time investment flow visualization.
+</p>
+
+<h2>Our Mission</h2>
+<p>
+Our mission is to simplify digital investing by providing a seamless platform where users can
+monitor assets, track growth, and manage investments in one unified system.
+</p>
+
+<div class="stats">
+<div class="stat">
+<h3>$800M+</h3>
+<span>Daily Platform Flow</span>
+</div>
+
+<div class="stat">
+<h3>120K+</h3>
+<span>Active Users</span>
+</div>
+
+<div class="stat">
+<h3>45+</h3>
+<span>Supported Assets</span>
+</div>
+
+<div class="stat">
+<h3>99.9%</h3>
+<span>System Uptime</span>
+</div>
+</div>
+
+<h2>What We Offer</h2>
+
+<div class="grid">
+
+<div class="box">
+<h3>Global Markets</h3>
+<p>Access simulated global financial markets including crypto, forex, and commodities tracking.</p>
+</div>
+
+<div class="box">
+<h3>Portfolio System</h3>
+<p>Track investments, profits, and capital flow in a structured dashboard system.</p>
+</div>
+
+<div class="box">
+<h3>Security Layer</h3>
+<p>Account protection system with transaction tracking IDs and verification layers.</p>
+</div>
+
+<div class="box">
+<h3>Support Network</h3>
+<p>Dedicated support system with ticket tracking and real-time response system.</p>
+</div>
+
+</div>
+
+<h2>Platform Vision</h2>
+<p>
+We aim to build a next-generation financial simulation ecosystem where users can
+experience real-world investment structures, capital movement, and market behavior in one place.
+</p>
+
+<div class="footer-note">
+RiseVest Global is continuously evolving. System updates are applied regularly to improve user experience and platform performance.
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

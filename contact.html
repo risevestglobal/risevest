@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | RiseVest Global</title>
+
+<style>
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--gold:#F5B800;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+--card:#0b1220;
+--border:#1a2a44;
+--green:#3ef29b;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui, Arial;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+background:var(--nav);
+position:sticky;
+top:0;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:700;
+}
+
+.logo span{color:var(--gold)}
+
+.logo-icon div{
+width:5px;
+background:var(--primary);
+border-radius:2px;
+display:inline-block;
+margin-right:2px;
+}
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:25px;
+text-decoration:none;
+}
+nav a:hover{color:white}
+
+/* CONTAINER */
+.container{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+}
+
+h1{
+text-align:center;
+font-size:42px;
+color:var(--primary);
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+margin-bottom:25px;
+}
+
+/* CARD */
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:22px;
+margin-top:20px;
+box-shadow:0 0 25px rgba(45,107,255,0.08);
+}
+
+/* INPUTS */
+label{
+display:block;
+margin-bottom:6px;
+color:var(--gold);
+font-weight:600;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid var(--border);
+background:#08122e;
+color:white;
+outline:none;
+margin-bottom:12px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:linear-gradient(90deg,#2D6BFF,#3ef29b);
+color:white;
+font-weight:700;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+/* LOG */
+.log{
+margin-top:15px;
+padding:12px;
+background:#071022;
+border:1px solid var(--border);
+border-radius:8px;
+font-size:13px;
+color:var(--muted);
+max-height:120px;
+overflow:auto;
+}
+
+.ticket{
+margin-top:15px;
+padding:14px;
+border-radius:8px;
+background:#0b1a33;
+border:1px solid var(--border);
+display:none;
+animation:fade 0.3s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.status{
+color:var(--green);
+font-weight:600;
+}
+
+.small{
+font-size:13px;
+color:var(--muted);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<div class="logo-icon">
+<div></div><div></div><div></div>
+</div>
+Rise<span>Vest</span>
+</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="support.html">Support</a>
+<a href="payout.html">Payout</a>
+</div>
+</nav>
+
+<div class="container">
+
+<h1>Contact Us</h1>
+<p class="subtitle">Reach RiseVest Global support team anytime</p>
+
+<div class="card">
+
+<label>Full Name</label>
+<input id="name" type="text" placeholder="Your name">
+
+<label>Email</label>
+<input id="email" type="email" placeholder="your@email.com">
+
+<label>Message</label>
+<textarea id="msg" rows="5" placeholder="Write your message..."></textarea>
+
+<button onclick="sendMsg()">Send Message</button>
+
+<div class="ticket" id="ticketBox"></div>
+
+<div class="log" id="log">
+<span class="status">System Online</span><br>
+Contact gateway ready...
+</div>
+
+<p class="small" style="margin-top:10px;">
+Official Email: <b>risevestglobal@gmail.com</b>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function addLog(text){
+let log=document.getElementById("log");
+log.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${text}`;
+log.scrollTop = log.scrollHeight;
+}
+
+function genID(){
+return "MSG-" + Math.floor(100000 + Math.random()*900000);
+}
+
+function sendMsg(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let msg=document.getElementById("msg").value;
+
+if(!name || !email || !msg){
+alert("Please fill all fields");
+return;
+}
+
+let id=genID();
+
+addLog("Message received: " + id);
+
+let box=document.getElementById("ticketBox");
+box.style.display="block";
+box.innerHTML=`
+<strong>Message Sent Successfully</strong><br><br>
+Message ID: <b>${id}</b><br>
+Status: <span class="status">Queued for Response</span><br>
+Response Time: 24–48 hours<br><br>
+Keep your Message ID for tracking.
+`;
+
+addLog("Routing message to support channel...");
+addLog("Assigned tracking ID: " + id);
+
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("msg").value="";
+
+setTimeout(()=>{
+addLog("Message under review: " + id);
+},2500);
+
+setTimeout(()=>{
+addLog("Support team notified");
+},5000);
+
+}
+
+</script>
+
+</body>
+</html>

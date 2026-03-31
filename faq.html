@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | RiseVest Global</title>
+
+<style>
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--accent:#00E0FF;
+--gold:#F5B800;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+--card:#08122e;
+--border:#16233d;
+}
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--accent:#00E0FF;
+--gold:#F5B800;
+--light:#F6F8FC;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui, Arial;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+/* NAV */
+
+:root{
+--bg:#050914;
+--nav:#070e1f;
+--primary:#2D6BFF;
+--accent:#00E0FF;
+--gold:#F5B800;
+--light:#F6F8FC;
+--text:#EAF0F6;
+--muted:#9AA4BA;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+body{background:var(--bg);color:var(--text);}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+background:var(--nav);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:600;
+}
+.logo span{color:var(--gold)}
+
+.logo-icon{
+display:flex;
+align-items:flex-end;
+gap:3px;
+}
+.logo-icon div{
+width:5px;
+background:var(--primary);
+border-radius:2px;
+}
+.logo-icon div:nth-child(1){height:12px}
+.logo-icon div:nth-child(2){height:18px}
+.logo-icon div:nth-child(3){height:26px}
+
+nav a{
+color:var(--muted);
+margin-left:30px;
+text-decoration:none;
+position:relative;
+padding-bottom:6px;
+}
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:0;
+width:0%;
+height:2px;
+background:var(--primary);
+transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+
+
+/* CONTAINER */
+.container{
+padding:100px 20px;
+max-width:900px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:40px;
+font-size:42px;
+color:var(--primary);
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+margin-bottom:30px;
+}
+
+/* FAQ */
+.faq-item{
+background:var(--card);
+margin-bottom:15px;
+border-radius:10px;
+overflow:hidden;
+border:1px solid var(--border);
+transition:.3s;
+}
+
+.faq-item:hover{
+border-color:var(--primary);
+}
+
+.faq-item h3{
+cursor:pointer;
+padding:18px 20px;
+font-size:18px;
+color:var(--gold);
+user-select:none;
+}
+
+.faq-item p{
+display:none;
+padding:0 20px 18px 20px;
+color:var(--muted);
+line-height:1.7;
+}
+
+/* LINKS */
+a{
+color:var(--primary);
+text-decoration:none;
+}
+/* FOOTER NOTE */
+.note{
+margin-top:40px;
+padding:15px;
+background:#0b1a33;
+border-radius:10px;
+border:1px solid var(--border);
+color:var(--muted);
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<div class="logo-icon"><div></div><div></div><div></div></div>
+Rise<span>Vest</span>
+</div>
+<div>
+<a href="index.html">Home</a>
+<a href="invest.html">Invest</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="payout.html">Payout</a>
+<a href="faq.html">FAQ</a>
+</div>
+</nav>
+<div class="container">
+
+<h1>Frequently Asked Questions</h1>
+<p class="subtitle">Find answers about accounts, deposits, blockchain payments, and platform usage</p>
+
+<div class="faq-item">
+<h3>How do I start investing?</h3>
+<p>
+To begin, register on the <a href="invest.html">Invest page</a> and complete your profile.
+After registration, you will be provided with a crypto payment address to fund your account.
+Once confirmed on the blockchain, your dashboard becomes active.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>How do I track my investment?</h3>
+<p>
+After login, use your Investor ID to access your <a href="dashboard.html">Dashboard</a>.
+You will be able to view your balance, transaction history, and account status in real time.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Why do we use cryptocurrency?</h3>
+<p>
+We use cryptocurrency because it allows fast, secure, and borderless transactions globally.
+Blockchain technology ensures transparency and reduces delays compared to traditional banking systems.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>When is my account activated?</h3>
+<p>
+Your account is activated automatically after your payment is confirmed on the blockchain network.
+Activation time depends on network speed and transaction confirmation.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Can I withdraw my funds anytime?</h3>
+<p>
+Withdrawals are processed based on system rules, verification status, and investment cycle completion.
+Users are advised to ensure compliance with platform conditions before requesting withdrawals.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Are my funds secure?</h3>
+<p>
+Yes. The platform uses structured tracking systems and blockchain verification to monitor transactions.
+However, users must always secure their wallet information and login credentials.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>Do you guarantee profit?</h3>
+<p>
+No. All digital asset activities carry risk. Market prices may rise or fall.
+Users are responsible for their own financial decisions.
+</p>
+</div>
+
+<div class="faq-item">
+<h3>What happens if I send funds to the wrong address?</h3>
+<p>
+Blockchain transactions are irreversible. Always confirm wallet details before sending funds.
+The platform is not responsible for incorrect transfers.
+</p>
+</div>
+
+<div class="note">
+⚠ Important: RiseVest Global is a blockchain-based tracking system. Always verify payment details and follow instructions carefully before making any transaction.
+</div>
+
+</div>
+
+<script>
+const items = document.querySelectorAll('.faq-item h3');
+
+items.forEach(h3=>{
+h3.addEventListener('click', ()=>{
+const p = h3.nextElementSibling;
+p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+});
+});
+</script>
+
+</body>
+</html>

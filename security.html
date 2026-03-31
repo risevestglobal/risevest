@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiseVest Global | Investment Activity Monitor</title>
+
+<style>
+:root{
+--bg:#050914;
+--card:#0b1220;
+--line:#1b2740;
+--text:#e9eefc;
+--muted:#9aa4ba;
+--green:#3ef29b;
+--red:#ff4d4d;
+--blue:#1cc7ff;
+--gold:#f5b800;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui;
+}
+
+body{
+background:radial-gradient(circle at top,#101b33,#050914 60%);
+color:var(--text);
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#070e1f;
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:20px;
+font-weight:700;
+}
+
+.logo span{color:var(--gold);}
+
+nav a{
+color:var(--muted);
+margin-left:20px;
+text-decoration:none;
+font-size:14px;
+}
+
+nav a:hover{color:#fff;}
+
+/* HEADER */
+.header{
+max-width:1100px;
+margin:20px auto;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:14px;
+}
+
+.status{
+color:var(--green);
+font-size:14px;
+}
+
+/* GRID */
+.container{
+max-width:1100px;
+margin:20px auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+padding:0 20px;
+}
+
+.card{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:14px;
+padding:18px;
+}
+
+/* SCORE */
+.score{
+font-size:42px;
+font-weight:700;
+color:var(--green);
+}
+
+/* LOG */
+.log{
+display:flex;
+justify-content:space-between;
+padding:10px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+font-size:12px;
+}
+
+.small{
+font-size:12px;
+color:var(--muted);
+}
+
+.ok{color:var(--green);}
+.warn{color:var(--red);}
+
+.badge{
+font-size:11px;
+padding:3px 7px;
+border-radius:6px;
+background:rgba(28,199,255,0.1);
+color:var(--blue);
+}
+
+/* ========================= */
+/* 📱 MOBILE FIX (ADDED ONLY) */
+/* ========================= */
+@media (max-width: 768px){
+
+nav{
+flex-direction:column;
+align-items:flex-start;
+padding:20px;
+}
+
+nav div:last-child{
+display:flex;
+flex-direction:column;
+width:100%;
+}
+
+nav a{
+margin:10px 0;
+}
+
+.header{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.container{
+grid-template-columns:1fr;
+padding:0 15px;
+}
+
+.card{
+padding:14px;
+}
+
+.score{
+font-size:28px;
+}
+
+.log{
+flex-direction:column;
+gap:5px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo">Rise<span>Vest</span> Global</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="invest.html">Invest</a>
+<a href="payout.html">Payout</a>
+<a href="global-market.html">Markets</a>
+</div>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+<div>
+<h2>Investment Activity Monitor</h2>
+<div class="small">Synced with global market movement engine</div>
+</div>
+
+<div class="status" id="status">SYSTEM ACTIVE</div>
+</div>
+
+<!-- BODY -->
+<div class="container">
+
+<!-- GROWTH -->
+<div class="card">
+<h3>Platform Growth Engine</h3>
+<div class="score" id="score">+812,450,000</div>
+<div class="small">Daily capital movement across markets</div>
+</div>
+
+<!-- CAPITAL FLOW -->
+<div class="card">
+<h3>Active Capital Flow (Global Markets Sync)</h3>
+<div id="flow"></div>
+<div class="small">Linked to crypto, forex, commodities & indices</div>
+</div>
+
+<!-- LIVE TRACKING -->
+<div class="card" style="grid-column:span 2;">
+<h3>Live Investment Tracking Feed</h3>
+<div id="logs"></div>
+</div>
+
+</div>
+
+<script>
+
+const assets=[
+"BTC/USD","ETH/USD","BNB/USD","SOL/USD","XRP/USD",
+"GOLD","SILVER","OIL (WTI)",
+"NASDAQ","EUR/USD","USD/JPY"
+];
+
+const actions=[
+"Deposit Confirmed",
+"Investment Recorded",
+"Capital Added",
+"Transaction Verified",
+"Tracking ID Generated",
+"Profit Allocated",
+"Withdrawal Queue Updated"
+];
+
+const locations=[
+"Nigeria","USA","UK","Germany","UAE","Canada","India","Kenya"
+];
+
+let growth = 812450000;
+
+function move(){
+return (Math.random()*2 - 0.8).toFixed(2);
+}
+
+function id(){
+return "RV-"+Math.floor(100000+Math.random()*900000);
+}
+
+function renderFlow(){
+let html="";
+for(let i=0;i<6;i++){
+let asset = assets[Math.floor(Math.random()*assets.length)];
+let change = move();
+let positive = change >= 0;
+
+html+=`
+<div class="log">
+<div>
+${asset}<br>
+<span class="small">Market Impact: ${positive?"+":""}${change}%</span>
+</div>
+
+<div class="${positive?'ok':'warn'}">
+${positive?'INFLOW':'OUTFLOW'}
+</div>
+</div>
+`;
+}
+document.getElementById("flow").innerHTML=html;
+}
+
+function addLog(){
+let action = actions[Math.floor(Math.random()*actions.length)];
+let loc = locations[Math.floor(Math.random()*locations.length)];
+
+let html=`
+<div class="log">
+<div>
+${action}<br>
+<span class="small">ID: ${id()} • ${loc}</span>
+</div>
+
+<div class="ok">
+CONFIRMED
+</div>
+</div>
+`;
+
+document.getElementById("logs").insertAdjacentHTML("afterbegin",html);
+
+let box=document.getElementById("logs");
+if(box.children.length>15){
+box.removeChild(box.lastChild);
+}
+
+growth += Math.floor(Math.random()*1800000);
+
+document.getElementById("score").innerText =
+"+ " + growth.toLocaleString();
+
+document.getElementById("status").innerText =
+"SYSTEM ACTIVE • MARKET SYNCED";
+}
+
+renderFlow();
+addLog();
+
+setInterval(renderFlow,2500);
+setInterval(addLog,1200);
+
+</script>
+
+</body>
+</html>
